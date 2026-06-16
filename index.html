@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Water Awareness — a premium interactive site about the global water crisis, conservation tips, and how you can help protect our oceans, rivers and lakes." />
+<title>Aqua Pulse — Water Awareness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav glass">
+  <a href="#home" class="logo"><i class="fa-solid fa-droplet"></i><span>Aqua<strong>Pulse</strong></span></a>
+  <nav>
+    <a href="#crisis">Crisis</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#compare">Compare</a>
+    <a href="#facts">Facts</a>
+    <a href="#tips">Tips</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#orgs">Act</a>
+  </nav>
+  <button class="btn btn-primary" onclick="document.querySelector('#cta').scrollIntoView({behavior:'smooth'})">Take Action</button>
+  <button class="nav-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    <div class="bubbles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow glass"><i class="fa-solid fa-globe"></i> Every drop is a decision</span>
+    <h1>The water we save today<br/><em>becomes tomorrow.</em></h1>
+    <p>2.2 billion people live without safely managed drinking water. Explore the crisis, witness the change, and join the movement to restore our blue planet.</p>
+    <div class="hero-cta">
+      <a href="#gallery" class="btn btn-primary"><i class="fa-solid fa-images"></i> See the Change</a>
+      <a href="#quiz" class="btn btn-ghost"><i class="fa-solid fa-circle-question"></i> Test Your Knowledge</a>
+    </div>
+    <span class="founder-badge glass"><i class="fa-solid fa-feather"></i> Created by Murtaza Mehraj</span>
+    <div class="hero-scroll"><span></span></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="crisis" class="section stats">
+  <div class="container">
+    <div class="section-head">
+      <h2>The Global Water Crisis</h2>
+      <p>Numbers that demand our attention — and our action.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat glass"><i class="fa-solid fa-people-group"></i><h3 data-count="2200000000">0</h3><p>People without safe drinking water</p></div>
+      <div class="stat glass"><i class="fa-solid fa-house-flood-water"></i><h3 data-count="3600000000">0</h3><p>Live without safe sanitation</p></div>
+      <div class="stat glass"><i class="fa-solid fa-child"></i><h3 data-count="1000" data-suffix="+">0</h3><p>Children die daily from unsafe water</p></div>
+      <div class="stat glass"><i class="fa-solid fa-percent"></i><h3 data-count="70">0</h3><p>Of Earth is water — only 3% is fresh</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WATER USAGE CALCULATOR -->
+<section id="calculator" class="section calc-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Calculate Your Water Footprint</h2>
+      <p>Discover how much water your daily habits may consume and learn how small changes can make a big difference.</p>
+    </div>
+    <div class="calc-wrap glass">
+      <form class="calc-form" id="calcForm" autocomplete="off" novalidate>
+        <label><span>Shower minutes / day</span><input type="number" min="0" max="120" step="1" value="8" id="cShower" inputmode="numeric"/></label>
+        <label><span>Toilet flushes / day</span><input type="number" min="0" max="50" step="1" value="5" id="cFlush" inputmode="numeric"/></label>
+        <label><span>Laundry loads / week</span><input type="number" min="0" max="30" step="1" value="3" id="cLaundry" inputmode="numeric"/></label>
+        <label><span>Dishwasher loads / week</span><input type="number" min="0" max="30" step="1" value="4" id="cDish" inputmode="numeric"/></label>
+        <label><span>Drinking water / day (L)</span><input type="number" min="0" max="20" step="0.1" value="2" id="cDrink" inputmode="decimal"/></label>
+        <label><span>Car washes / month</span><input type="number" min="0" max="30" step="1" value="2" id="cCar" inputmode="numeric"/></label>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="calcBtn"><i class="fa-solid fa-droplet"></i> Calculate</button>
+          <button type="button" class="btn btn-ghost" id="calcReset"><i class="fa-solid fa-rotate"></i> Reset</button>
+        </div>
+      </form>
+      <div class="calc-results" id="calcResults" aria-live="polite">
+        <div class="calc-grid">
+          <div class="calc-stat"><span class="muted">Daily</span><h3><span id="rDaily">0</span> L</h3></div>
+          <div class="calc-stat"><span class="muted">Monthly</span><h3><span id="rMonthly">0</span> L</h3></div>
+          <div class="calc-stat"><span class="muted">Yearly</span><h3><span id="rYearly">0</span> L</h3></div>
+        </div>
+        <div class="calc-score">
+          <div class="calc-score-head"><span>Water Conservation Score</span><strong><span id="rScore">0</span>/100</strong></div>
+          <div class="calc-bar"><div id="rBar"></div></div>
+          <p class="muted" id="rTier">Enter your habits and tap Calculate.</p>
+        </div>
+        <div class="calc-tips">
+          <h4><i class="fa-solid fa-lightbulb"></i> Personalized Recommendations</h4>
+          <ul id="rTips"><li class="muted">Your tailored tips will appear here.</li></ul>
+        </div>
+        <p class="calc-disclaimer">Results are estimates based on average water consumption data and may vary depending on appliances, habits, and local conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Before &amp; After</h2>
+      <p>From devastation to restoration — real water bodies, real change.</p>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- COMPARE SLIDER -->
+<section id="compare" class="section compare-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Drag to Compare</h2>
+      <p>A single river. Two possible futures. Move the slider.</p>
+    </div>
+    <div class="compare glass" id="compare">
+      <img class="cmp-after" src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=1600"
+           alt="Pristine river running through forest"
+           loading="lazy" referrerpolicy="no-referrer"
+           onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600';" />
+      <div class="cmp-before-wrap">
+        <img class="cmp-before" src="https://images.pexels.com/photos/9324336/pexels-photo-9324336.jpeg?w=1600"
+             alt="River polluted with plastic waste"
+             loading="lazy" referrerpolicy="no-referrer"
+             onerror="this.src='https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=1600';" />
+      </div>
+      <div class="cmp-handle" id="cmpHandle"><i class="fa-solid fa-left-right"></i></div>
+      <span class="cmp-label cmp-l">Polluted</span>
+      <span class="cmp-label cmp-r">Restored</span>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section id="facts" class="section">
+  <div class="container">
+    <div class="section-head"><h2>Water Facts</h2><p>Surprising truths about the most vital resource on Earth.</p></div>
+    <div class="facts-grid">
+      <div class="fact glass"><i class="fa-solid fa-glass-water"></i><p>A single leaking tap can waste over <strong>20,000 liters</strong> of water a year.</p></div>
+      <div class="fact glass"><i class="fa-solid fa-shirt"></i><p>Producing one cotton T-shirt requires <strong>2,700 liters</strong> of fresh water.</p></div>
+      <div class="fact glass"><i class="fa-solid fa-burger"></i><p>It takes <strong>15,400 liters</strong> of water to produce 1 kg of beef.</p></div>
+      <div class="fact glass"><i class="fa-solid fa-mountain"></i><p>Glaciers and ice caps store nearly <strong>69%</strong> of all freshwater.</p></div>
+      <div class="fact glass"><i class="fa-solid fa-fish"></i><p>Over <strong>14 million tons</strong> of plastic enter oceans each year.</p></div>
+      <div class="fact glass"><i class="fa-solid fa-cloud"></i><p>The same water that dinosaurs drank still cycles the planet today.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="section tips-section">
+  <div class="container">
+    <div class="section-head"><h2>Conservation Tips</h2><p>Small habits. Massive ripple effect.</p></div>
+    <div class="tips-grid">
+      <div class="tip glass"><span>01</span><h4>Shorter Showers</h4><p>Cutting shower time by 4 minutes saves up to 40 liters per day.</p></div>
+      <div class="tip glass"><span>02</span><h4>Fix the Drip</h4><p>Repair leaks immediately — small drips are massive long-term losses.</p></div>
+      <div class="tip glass"><span>03</span><h4>Full Loads Only</h4><p>Run dishwashers and washing machines only when fully loaded.</p></div>
+      <div class="tip glass"><span>04</span><h4>Rainwater Harvest</h4><p>Catch rain for gardens, cleaning, and outdoor use.</p></div>
+      <div class="tip glass"><span>05</span><h4>Eat Mindfully</h4><p>Reducing meat consumption dramatically lowers your water footprint.</p></div>
+      <div class="tip glass"><span>06</span><h4>Refuse Plastic</h4><p>Less plastic = cleaner oceans and rivers for every species.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div class="container quiz-wrap">
+    <div class="section-head"><h2>How Water-Wise Are You?</h2><p>A quick 5-question quiz. No pressure — just perspective.</p></div>
+    <div class="quiz glass" id="quiz">
+      <div class="quiz-progress"><div id="quizBar"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATIONS -->
+<section id="orgs" class="section">
+  <div class="container">
+    <div class="section-head"><h2>Organizations &amp; Resources</h2><p>Trusted groups doing the heavy lifting. Support, share, volunteer.</p></div>
+    <div class="org-grid">
+      <a class="org glass" href="https://www.water.org" target="_blank" rel="noopener"><h4>Water.org</h4><p>Bringing clean water and sanitation to those in need.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="org glass" href="https://www.charitywater.org" target="_blank" rel="noopener"><h4>charity: water</h4><p>100% of donations fund clean water projects worldwide.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="org glass" href="https://www.unicef.org/wash" target="_blank" rel="noopener"><h4>UNICEF WASH</h4><p>Water, sanitation and hygiene programs for children.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="org glass" href="https://www.worldwildlife.org/initiatives/fresh-water" target="_blank" rel="noopener"><h4>WWF Freshwater</h4><p>Protecting rivers, lakes and wetlands across the globe.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="org glass" href="https://www.oceanconservancy.org" target="_blank" rel="noopener"><h4>Ocean Conservancy</h4><p>Science-based solutions for a healthy ocean.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="org glass" href="https://theoceancleanup.com" target="_blank" rel="noopener"><h4>The Ocean Cleanup</h4><p>Engineering solutions to rid the oceans of plastic.</p><span>Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="section cta-section">
+  <div class="container cta glass">
+    <h2>Be a drop. Start a wave.</h2>
+    <p>Pledge to reduce your water footprint and share this page with someone you love.</p>
+    <div class="cta-actions">
+      <button class="btn btn-primary" id="pledgeBtn"><i class="fa-solid fa-hand-holding-droplet"></i> Take the Pledge</button>
+      <button class="btn btn-ghost" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+    </div>
+    <p class="pledge-count"><span id="pledgeCount">0</span> people have pledged from this device.</p>
+  </div>
+</section>
+
+<!-- ABOUT THE FOUNDER -->
+<section id="founder" class="section founder-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>About The Founder</h2>
+      <p>The vision behind AquaPulse.</p>
+    </div>
+    <div class="founder-card glass">
+      <div class="founder-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+      <div class="founder-body">
+        <h3>Murtaza Mehraj</h3>
+        <p class="muted">Founder &amp; Creator of AquaPulse</p>
+        <p>AquaPulse was created by <strong>Murtaza Mehraj</strong> to spread awareness about water conservation, environmental sustainability, and the protection of our planet's most valuable resource.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="#home" class="logo"><i class="fa-solid fa-droplet"></i><span>Aqua<strong>Pulse</strong></span></a>
+      <p>Awareness is the first ripple of change.</p>
+      <p class="founder-tag">Founded by <strong>Murtaza Mehraj</strong></p>
+    </div>
+    <div class="footer-cols">
+      <div><h5>Explore</h5><a href="#crisis">Crisis</a><a href="#gallery">Gallery</a><a href="#facts">Facts</a></div>
+      <div><h5>Act</h5><a href="#tips">Tips</a><a href="#quiz">Quiz</a><a href="#orgs">Organizations</a></div>
+      <div><h5>Follow</h5><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a><a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter</a><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 AquaPulse · Founded by Murtaza Mehraj · Built for Water Awareness &amp; Conservation
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card glass">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="modal-imgs">
+      <figure><img id="mBefore" alt="" loading="lazy" referrerpolicy="no-referrer" /><figcaption>Before</figcaption></figure>
+      <figure><img id="mAfter" alt="" loading="lazy" referrerpolicy="no-referrer" /><figcaption>After</figcaption></figure>
+    </div>
+    <div class="modal-body">
+      <h3 id="mTitle"></h3>
+      <p id="mLocation" class="muted"></p>
+      <p id="mDesc"></p>
+      <div class="modal-meta" id="mMeta"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
